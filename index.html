@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ucapan Lebaran</title>
+
+<!-- FONT ARAB BAGUS -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&display=swap" rel="stylesheet">
+
+<style>
+/* ================= GLOBAL ================= */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #95d5b2);
+}
+
+/* ================= BACKGROUND ANIMASI ================= */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* gelembung */
+.bg span {
+  position: absolute;
+  bottom: -100px;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  animation: naik linear infinite;
+}
+
+.bg span:nth-child(1){left:10%;animation-duration:8s;}
+.bg span:nth-child(2){left:20%;animation-duration:12s;}
+.bg span:nth-child(3){left:35%;animation-duration:10s;}
+.bg span:nth-child(4){left:50%;animation-duration:14s;}
+.bg span:nth-child(5){left:65%;animation-duration:9s;}
+.bg span:nth-child(6){left:75%;animation-duration:11s;}
+.bg span:nth-child(7){left:85%;animation-duration:13s;}
+.bg span:nth-child(8){left:30%;animation-duration:15s;}
+.bg span:nth-child(9){left:55%;animation-duration:9s;}
+.bg span:nth-child(10){left:70%;animation-duration:12s;}
+
+@keyframes naik {
+  0% {transform: translateY(0); opacity:0.6;}
+  100% {transform: translateY(-1000px); opacity:0;}
+}
+
+/* sparkle background */
+.bg::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.25;
+  animation: gerakBg 20s linear infinite;
+}
+
+@keyframes gerakBg {
+  from {transform: translate(0,0);}
+  to {transform: translate(-200px,-200px);}
+}
+
+/* ================= LAYOUT ================= */
+.container {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= CARD ================= */
+.card {
+  position: relative;
+  width: 360px;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+
+  /* glass + glitter */
+  background: linear-gradient(145deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.1),
+    0 0 20px rgba(255,255,255,0.3);
+
+  animation: fadeIn 1s ease;
+}
+
+/* sparkle kecil di card */
+.card::after {
+  content: "✨";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+  0% {opacity:0.3; transform: scale(1);}
+  50% {opacity:1; transform: scale(1.3);}
+  100% {opacity:0.3; transform: scale(1);}
+}
+
+/* ================= TEKS ================= */
+h2 { color:#1b4332; }
+
+p {
+  color:#2d6a4f;
+  line-height:1.6;
+  font-size:15px;
+}
+
+/* arab depan */
+.arab-title {
+  font-size: 42px;
+  direction: rtl;
+  font-family: 'Scheherazade New', serif;
+}
+
+/* arab isi */
+.arab {
+  font-size: 26px;
+  direction: rtl;
+  font-family: 'Amiri', serif;
+  margin: 10px 0;
+}
+
+/* signature */
+.signature-label {
+  margin-top: 20px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.signature {
+  font-size: 22px;
+  direction: rtl;
+  font-family: 'Scheherazade New', serif;
+}
+
+/* ================= BUTTON ================= */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 15px;
+  background: #52b788;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #40916c;
+}
+
+/* ================= KETUPAT ================= */
+.ketupat {
+  font-size: 60px;
+  margin-bottom: 10px;
+  animation: goyang 2s infinite;
+}
+
+@keyframes goyang {
+  0% {transform: rotate(0);}
+  25% {transform: rotate(5deg);}
+  50% {transform: rotate(0);}
+  75% {transform: rotate(-5deg);}
+  100% {transform: rotate(0);}
+}
+
+/* animasi masuk */
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.hidden { display:none; }
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- HALAMAN 1 -->
+<div id="hal1" class="container">
+  <div>
+    <div class="ketupat">🟩✨🟩</div>
+
+    <div class="card">
+      <div class="arab-title">عيد مبارك</div>
+      <p>Klik buat buka</p>
+      <button onclick="buka()">Buka 🎁</button>
+    </div>
+  </div>
+</div>
+
+<!-- HALAMAN 2 -->
+<div id="hal2" class="container hidden">
+  <div class="card">
+
+    <h2>Selamat Hari Raya Idul Fitri</h2>
+
+    <div class="arab">تقبل الله منا ومنكم</div>
+    <p><i>Taqabbalallahu minna wa minkum</i></p>
+
+    <p>
+      Mohon maaf lahir dan batin.<br>
+      Maaf kalau selama ini banyak salah,<br>
+      baik sengaja maupun nggak 🙏
+    </p>
+
+    <p>
+      Pergi ke pasar beli ketupat,<br>
+      jangan lupa beli opor juga.<br>
+      Kalau ada salah dan khilaf,<br>
+      mohon maaf ya semuanya.
+    </p>
+
+    <p>
+      Segitu dulu ya 😁<br>
+      maaf-maafan udah…<br>
+      tinggal nunggu THR aja 
+    </p>
+
+    <!-- SIGNATURE -->
+    <div class="signature-label">— dibuat oleh —</div>
+    <div class="signature">أم عيدان</div>
+
+  </div>
+</div>
+
+<script>
+function buka() {
+  document.getElementById("hal1").style.display = "none";
+  document.getElementById("hal2").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
